@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For Charts -->
+</head>
+<body>
+
+<div class="dashboard-container">
+    <h2>Dashboard</h2>
+
+    <!-- Quick Action Buttons -->
+    <div class="quick-actions">
+        <button onclick="loadPage('employee')">Add Employee</button>
+        <button onclick="loadPage('reports')">View Reports</button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="card-container">
+        <div class="card card-blue">
+            <h3>Total Employees</h3>
+            <p id="totalEmployees">0</p>
+        </div>
+        <div class="card card-green">
+            <h3>Active Employees</h3>
+            <p id="activeEmployees">0</p>
+        </div>
+        <div class="card card-red">
+            <h3>Inactive Employees</h3>
+            <p id="inactiveEmployees">0</p>
+        </div>
+        <div class="card card-purple">
+            <h3>Departments</h3>
+            <p id="departmentsCount">0</p>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="chart-container">
+        <canvas id="employeeStatusChart" width="400" height="200"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="attendanceChart" width="400" height="200"></canvas>
+    </div>
+</div>
+
+<script>
+    // Example: Load Dashboard Data from backend APIs
+    fetch("http://localhost:8080/api/employees")
+        .then(res => res.json())
+        .then(data => {
+            const total = data.length;
+            const active = data.filter(e => e.status === 'Active').length;
+            const inactive = total - active;
+
+            document.getElementById("totalEmployees").innerText = total;
+            document.getElementById("activeEmployees").innerText = active;
+            document.getElementById("inactiveEmployees").innerText = inactive;
+        });
+
+    fetch("http://localhost:8080/api/departments")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("departmentsCount").innerText = data.length;
+        });
+
+    // Employee Status Chart
+    const ctx1 = document.getElementById('employeeStatusChart').getContext('2d');
+    const employeeStatusChart = new Chart(ctx1, {
+        type: 'pie',
+        data: {
+            labels: ['Active', 'Inactive'],
+            datasets: [{
+                data: [0,0], // default values, will update
+                backgroundColor: ['#4caf50', '#f44336'],
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Attendance Chart (example, dummy data)
+    const ctx2 = document.getElementById('attendanceChart').getContext('2d');
+    const attendanceChart = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Mon','Tue','Wed','Thu','Fri'],
+            datasets: [{
+                label: 'Present',
+                data: [5,6,7,5,8],
+                backgroundColor: '#2196f3'
+            },{
+                label: 'Absent',
+                data: [1,0,0,2,0],
+                backgroundColor: '#f44336'
+            }]
+        },
+        opt

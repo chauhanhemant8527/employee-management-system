@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<h2>Employee Management</h2>
+
+<!-- Quick Add Button -->
+<button onclick="openEmployeeModal()">Add Employee</button>
+
+<!-- Modal Form -->
+<div id="employeeModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Employee</h3>
+        <input type="text" id="empName" placeholder="Name"><br>
+        <input type="email" id="empEmail" placeholder="Email"><br>
+        <input type="text" id="empMobile" placeholder="Mobile"><br>
+        <input type="text" id="empDepartment" placeholder="Department"><br>
+        <select id="empStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select><br><br>
+        <button onclick="addEmployee()">Save</button>
+        <button onclick="closeEmployeeModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- Employee Table -->
+<table id="employeeTable">
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Department</th><th>Status</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="../js/employee.js"></script>
+</body>
+</html>

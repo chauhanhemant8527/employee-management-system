@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<h2>Notifications</h2>
+
+<ul id="notifList" style="list-style:none;"></ul>
+
+<script src="../js/notification.js"></script>
+<script>
+    function loadNotifications(){
+        fetch("http://localhost:8080/api/notifications")
+            .then(res=>res.json())
+            .then(data=>{
+                const ul=document.getElementById("notifList");
+                ul.innerHTML="";
+                data.forEach(n=>{
+                    ul.innerHTML+=`<li style="background:#ffeb3b; padding:10px; margin:5px; border-radius:5px;">${n.message}</li>`;
+                });
+            });
+    }
+</script>
+</body>
+</html>

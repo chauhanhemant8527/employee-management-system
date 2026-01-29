@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Departments</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<h2>Department Management</h2>
+
+<!-- Quick Add Button -->
+<button onclick="openDeptModal()">Add Department</button>
+
+<!-- Modal Form -->
+<div id="deptModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Department</h3>
+        <input type="text" id="deptName" placeholder="Department Name"><br><br>
+        <button onclick="addDepartment()">Save</button>
+        <button onclick="closeDeptModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- Department Table -->
+<table id="deptTable">
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    
+    </tbody>
+</table>
+
+<script src="../js/department.js"></script>
+</body>
+</html>
